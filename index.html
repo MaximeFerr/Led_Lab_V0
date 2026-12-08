@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>LED Lab — Simulateur d'afficheurs LED</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="topbar">
+  <h1>LED<span>Lab</span></h1>
+  <nav>
+    <button class="tab-btn active" data-tab="moduleA">Afficheur 7 segments</button>
+    <button class="tab-btn" data-tab="moduleB">Matrice LED 8×8</button>
+  </nav>
+</header>
+
+<main>
+  <!-- ============ MODULE A : 7 SEGMENTS ============ -->
+  <section id="moduleA" class="module active">
+    <div class="panel panel-display">
+      <h2>Afficheur 7 segments — 4 digits</h2>
+      <div class="hex-display" id="hexDisplay"></div>
+
+      <div class="controls">
+        <label for="hexInput">Valeur hexadécimale (1 à 4 caractères)</label>
+        <div class="input-row">
+          <input id="hexInput" type="text" maxlength="4" spellcheck="false"
+                 autocomplete="off" placeholder="ex : 2F">
+          <button id="btnDemo" class="btn">▶ Démo / Compteur</button>
+          <button id="btnClearA" class="btn btn-ghost">Effacer</button>
+        </div>
+        <label class="checkbox-row">
+          <input type="checkbox" id="chkPadZeros"> Remplir avec des zéros à gauche
+        </label>
+        <div class="segment-info" id="segmentInfo"></div>
+      </div>
+    </div>
+
+    <div class="panel panel-data">
+      <h2>Retour technique</h2>
+      <table class="conversion-table">
+        <tr><th>Hexadécimal</th><td id="convHex">0x0</td></tr>
+        <tr><th>Décimal</th><td id="convDec">0</td></tr>
+        <tr><th>Binaire (32 bits)</th><td id="convBin" class="mono-small">0b0000 0000 0000 0000 0000 0000 0000 0000</td></tr>
+      </table>
+
+      <h3>Octets par digit (table standard <span class="mono">g f e d c b a</span>)</h3>
+      <table class="byte-table">
+        <thead>
+          <tr><th>Digit</th><th>Caractère</th><th>Segments</th><th>Binaire</th><th>Hex</th></tr>
+        </thead>
+        <tbody id="byteTableBody"></tbody>
+      </table>
+
+      <div class="controls inline">
+        <label class="checkbox-row">
+          <input type="checkbox" id="chkAnodeA"> Anode commune (logique inversée)
+        </label>
+        <span id="ccLabelA" class="hint">Cathode commune : 1 = segment allumé</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ MODULE B : MATRICE 8x8 ============ -->
+  <section id="moduleB" class="module">
+    <div class="panel panel-matrix">
+      <h2>Matrice LED 8×8</h2>
+      <div class="matrix-wrap">
+        <div id="ledMatrix" class="matrix"></div>
+      </div>
+      <p class="hint" id="matrixHint">Clic : inverse une LED · Cliquer-glisser : dessiner / effacer</p>
+
+      <div class="controls">
+        <div class="btn-grid">
+          <button id="btnClearB" class="btn">Tout effacer</button>
+          <button id="btnAllOn" class="btn">Tout allumer</button>
+          <button id="btnInvertB" class="btn">Inverser</button>
+        </div>
+        <div class="btn-grid">
+          <button class="btn btn-shift" data-dir="up">▲</button>
+          <button class="btn btn-shift" data-dir="down">▼</button>
+          <button class="btn btn-shift" data-dir="left">◀</button>
+          <button class="btn btn-shift" data-dir="right">▶</button>
+        </div>
+        <label>Random</label>
+        <button id="btnRandom" class="btn">Motif aléatoire</button>
+      </div>
+    </div>
+
+    <div class="panel panel-code">
+      <h2>Génération de code</h2>
+      <div class="controls options">
+        <label class="select-row">Polarité
+          <select id="selPolarity">
+            <option value="cc">Cathode commune</option>
+            <option value="ac">Anode commune</option>
+          </select>
+        </label>
+        <label class="select-row">Lecture
+          <select id="selOrientation">
+            <option value="row">Par ligne (Row-major)</option>
+            <option value="col">Par colonne (Column-major)</option>
+          </select>
+        </label>
+        <label class="select-row">Couleur LED
+          <select id="selColor">
+            <option value="red">Rouge</option>
+            <option value="green">Vert</option>
+            <option value="blue">Bleu</option>
+            <option value="amber">Ambre</option>
+          </select>
+        </label>
+      </div>
+
+      <div class="code-block-header">
+        <span>C / Arduino</span>
+        <button class="btn btn-copy" data-target="codeC">Copier</button>
+      </div>
+      <pre><code id="codeC"></code></pre>
+
+      <div class="code-block-header">
+        <span>Python / MicroPython</span>
+        <button class="btn btn-copy" data-target="codePy">Copier</button>
+      </div>
+      <pre><code id="codePy"></code></pre>
+
+      <div id="copyToast" class="toast">Copié ✔</div>
+      <div class="matrix-preview-wrap">
+        <span class="hint">Aperçu du motif (polarité appliquée) :</span>
+        <div id="matrixPreview" class="matrix mini"></div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>LED Lab — Vanilla JS, aucune dépendance externe.</footer>
+<script src="app.js"></script>
+</body>
+</html>
